@@ -62,8 +62,8 @@ function make_bubble_graph(graph_name) {
 
   var svg = d3.select("#bubble-graph-placeholder").append("svg")
     .attr("id", "bubble-graph")
-    .attr("width", diameter + legendWidth)
-    .attr("height", diameter)
+    .attr("width", '100%')
+    .attr("viewBox", `0 0 ${diameter + legendWidth} ${diameter}`)
     .attr("class", "bubble");
 
   var defs = svg.append("defs")
