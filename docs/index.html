@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>AS63806 Menhera® Tor Operations</title>
+<style>
+:root {
+	font-family: system-ui, sans-serif;
+}
+
+#stats-table {
+	min-inline-size: 0;
+	border-collapse: collapse;
+	border-spacing: 0;
+	inline-size: 100%;
+	max-inline-size: 32rem;
+	margin-inline: auto;
+}
+#stats-table :is(th, td) {
+	border: solid 0.0625rem #888;
+	padding-inline: 1em;
+	padding-block: .5em;
+}
+
+#stats-table th {
+	font-weight: bold;
+	background-color: #ccc;
+}
+</style>
+</head>
+<body>
+<h1>AS63806 Menhera® Tor Operations</h1>
+<h2>Stats</h2>
+<table id="stats-table">
+<tbody id="stats">
+</tbody>
+</table>
+<h2>Global bubble graph</h2>
+<div id="bubble-graph-placeholder"></div>
+<script src="js/d3.min.js"></script>
+<script src="js/bubbles.js"></script>
+<script>make_bubble_graph();</script>
+<h2>Source</h2>
+<ul>
+<li><a href="https://metrics.torproject.org/rs.html#search/as:AS63806">Relay search: AS63806</a></li>
+</ul>
+</body>
+</html>
