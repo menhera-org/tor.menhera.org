@@ -324,7 +324,9 @@ function render_stats() {
 	const japan_mbps = (japan_bandwidth * 8 / 1000_000).toFixed(2);
 	const total_mbps = (total_bandwidth * 8 / 1000_000).toFixed(2);
 	const menhera_fraction = menhera_weight / total_weight;
+	const menhera_bw_fraction = menhera_bandwidth / total_bandwidth;
 	const menhera_jp_fraction = menhera_weight / japan_weight;
+	const menhera_jp_bw_fraction = menhera_bandwidth / japan_bandwidth;
 	const count_row = document.createElement('tr');
 	const count_header = document.createElement('th');
 	count_header.textContent = 'Relay count';
@@ -345,15 +347,15 @@ function render_stats() {
 	wt_row.append(wt_header, wt_cell);
 	const jp_row = document.createElement('tr');
 	const jp_header = document.createElement('th');
-	jp_header.textContent = 'Share of Japan’s consensus weight';
+	jp_header.textContent = 'Share of Japan’s consensus weight / advertised bandwidth';
 	const jp_cell = document.createElement('td');
-	jp_cell.textContent = `${(menhera_jp_fraction * 100).toFixed(4)} %`;
+	jp_cell.textContent = `${(menhera_jp_fraction * 100).toFixed(4)} % / ${(menhera_jp_bw_fraction * 100).toFixed(4)} %`;
 	jp_row.append(jp_header, jp_cell);
 	const global_row = document.createElement('tr');
 	const global_header = document.createElement('th');
-	global_header.textContent = 'Share of global consensus weight';
+	global_header.textContent = 'Share of global consensus weight / advertised bandwidth';
 	const global_cell = document.createElement('td');
-	global_cell.textContent = `${(menhera_fraction * 100).toFixed(4)} %`;
+	global_cell.textContent = `${(menhera_fraction * 100).toFixed(4)} % (1/${(1/menhera_fraction).toFixed(0)}) / ${(menhera_bw_fraction * 100).toFixed(4)} % (1/${(1/menhera_bw_fraction).toFixed(0)})`;
 	global_row.append(global_header, global_cell);
 	stats.append(count_row, bw_row, wt_row, jp_row, global_row);
 }
