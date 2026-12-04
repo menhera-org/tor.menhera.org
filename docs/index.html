@@ -52,6 +52,26 @@ body {
 	font-weight: bold;
 	background-color: #ccc;
 }
+
+#footer-nav > :is(ul, ol) {
+	list-style: none;
+	padding: 0;
+	margin-block: 1rem;
+	margin-inline: auto;
+	display: flex;
+	flex-wrap: wrap;
+	flex-direction: row;
+}
+
+#footer-nav > :is(ul, ol) > li {
+	margin-block: 0;
+	margin-inline: 0;
+}
+
+#footer-nav > :is(ul, ol) > li:not(:first-child)::before {
+	content: '\00a0\2022\00a0';
+	white-space: pre-wrap;
+}
 </style>
 </head>
 <body>
@@ -74,5 +94,15 @@ body {
 <ul>
 <li><a href="https://metrics.torproject.org/rs.html#search/as:AS63806">Relay search: AS63806</a></li>
 </ul>
+<hr>
+<footer>
+<nav id="footer-nav">
+<ul>
+<li><a href="https://www.menhera.ad.jp/">AS63806 NOC Top</a></li>
+<li><a href="https://looking-glass.nc.menhera.org/">Looking glass</a></li>
+<li><a href="https://www.peeringdb.com/net/34545">PeeringDB</a></li>
+</ul>
+</nav>
+<p>Operated by the <a href="https://www.menhera.org/">Human-life Information Platforms Institute (Menhera®)</a>.</p>
 </body>
 </html>
